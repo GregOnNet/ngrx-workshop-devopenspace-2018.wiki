@@ -370,7 +370,7 @@ Therefore we introduce _Effects_ handling asynchronous operations.
   /* ... */
 
   create(task: Task): Observable<Task> {
-    return this._http.post('http://localhos:3000/tasks')
+    return this._http.post('http://localhost:3000/tasks')
   }
   ```
 
