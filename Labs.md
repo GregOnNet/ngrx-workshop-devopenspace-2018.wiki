@@ -1,10 +1,3 @@
-# ToDos
-
-- Add interface for Task
-- Add component quick add
-- Add service for task
-- Add instruction how to test the error case
-
 <p align="center">
  <img width="500" src="./assets/taskboard.png">
 </p>
@@ -26,36 +19,37 @@ You can download the slides of this course [here](./assets/presentation/ngrx-pow
 ## Tasks
 
 - [1. Introduce NgRx](#1-introduce-ngrx)
-  - [Instrument @ngrx/schematics](#instrument--ngrx-schematics)
+  * [Instrument @ngrx/schematics](#instrument--ngrx-schematics)
 - [2. Add a NgRx Feature](#2-add-a-ngrx-feature)
 - [3. Model State for Tasks](#3-model-state-for-tasks)
 - [4. Create a Task](#4-create-a-task)
-  - [Dispatch the Action](#dispatch-the-action)
-    - [Hint](#hint)
-  - [Use an Action Creator](#use-an-action-creator)
-  - [Handle Action](#handle-action)
-  - [Connect Reducer with the Store](#connect-reducer-with-the-store)
+  * [Dispatch the Action](#dispatch-the-action)
+    + [Hint](#hint)
+  * [Use an Action Creator](#use-an-action-creator)
+  * [Handle Action](#handle-action)
+  * [Connect Reducer with the Store](#connect-reducer-with-the-store)
 - [5. Display created Tasks](#5-display-created-tasks)
-  - [Reducer - 🔬 Test what you have done](#reducer----test-what-you-have-done)
+- [6. Reducer - 🔬 Test what you have done](#6-reducer----test-what-you-have-done)
 - [🌟 Allow Task to be in progress or to be done](#-allow-task-to-be-in-progress-or-to-be-done)
-- [6. Save Task in Database](#6-save-task-in-database)
-  - [Hint](#hint-1)
-- [7. Load Task from Database](#7-load-task-from-database)
-  - [Hint](#hint-2)
-- [8. Effects - 🔬 Test what you have done](#8-effects----test-what-you-have-done)
+- [7. Save Task in Database](#7-save-task-in-database)
+  * [Hint](#hint-1)
+- [8. Load Task from Database](#8-load-task-from-database)
+  * [Hint](#hint-2)
+- [9. Effects - 🔬 Test what you have done](#9-effects----test-what-you-have-done)
 - [🌟 Error Handling](#-error-handling)
-  - [Hint](#hint-3)
+  * [Hint](#hint-3)
 - [🌟 Favor & Disfavor a Task](#-favor---disfavor-a-task)
-  - [Hint](#hint-4)
-- [9. Select tasks more efficiently](#9-select-tasks-more-efficiently)
+  * [Hint](#hint-4)
+- [10. Select tasks more efficiently](#10-select-tasks-more-efficiently)
 - [10. Secure your store](#10-secure-your-store)
 - [11. Display Task Details](#11-display-task-details)
-  - [1st](#1st)
-  - [2nd](#2nd)
-  - [3rd](#3rd)
-  - [4th](#4th)
-  - [5th](#5th)
+  * [1st](#1st)
+  * [2nd](#2nd)
+  * [3rd](#3rd)
+  * [4th](#4th)
+  * [5th](#5th)
 - [12. Refactor your Reducer](#12-refactor-your-reducer)
+- [Credits](#credits)
 
 <small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
 
@@ -310,7 +304,7 @@ import { Store, select } from '@ngrx/store';
 this.tasks$ = this._store.pipe(select(state => /* select tasks */));
 ```
 
-## Reducer - 🔬 Test what you have done
+# 6. Reducer - 🔬 Test what you have done
 
 Time to take a deep breath and to relax while writing a test. 🏝
 
@@ -335,7 +329,7 @@ describe(`${TasksActionTypes.Create}`, () => {
 
 # 🌟 Allow Task to be in progress or to be done
 
-# 6. Save Task in Database
+# 7. Save Task in Database
 
 It is time to connect our App with the Backend.
 Therefore we introduce _Effects_ handling asynchronous operations.
@@ -379,7 +373,7 @@ Therefore we introduce _Effects_ handling asynchronous operations.
 - Introduce a new Action `[Tasks] Create new Task succeeded` that is handled by the reducer.
 - In this sample we want to add a Task to the Store when the backend call succeeded.
 
-# 7. Load Task from Database
+# 8. Load Task from Database
 
 - Add an Effect that is triggered when the Taskboard is displayed
 - Load the Tasks from the Database using the Service `ApiTasksService`
@@ -392,7 +386,7 @@ Therefore we introduce _Effects_ handling asynchronous operations.
   - `[Tasks/API] Load all Tasks succeeded`
 - Use the LifeCycle Hook `ngOnInit` of `TaskboardComponent` to dispatch the action `[Tasks/API] Load all Tasks`
 
-# 8. Effects - 🔬 Test what you have done
+# 9. Effects - 🔬 Test what you have done
 
 You can never know if an asynchronous operation succeeds or fails.
 That's why it is important that you prepare your app for both scenarios.
@@ -409,8 +403,10 @@ The following example will demonstrate you how everything works.
 
 [rxjs-marble-testing]: https://github.com/ReactiveX/rxjs/blob/master/doc/marble-testing.md
 
-- Add the following test creating a new task
+- Please add the following test creating a new task
+
 - Study the code and clarify any questions
+
 - **Add a test** for the effect that loads all tasks
 
 ```ts
@@ -499,7 +495,7 @@ Add further Effects that allow the user to favor or disfavor certain tasks.
   - `[Tasks/API] Disfavor single Task`
   - `[Tasks/API] Disfavor single Task succeeded`
 
-# 9. Select tasks more efficiently
+# 10. Select tasks more efficiently
 
 - Instrument `createFeatureSelector` and `createSelector` to generate queries selecting data from your store.
 - Create a selector providing an Array of Tasks.
@@ -563,6 +559,12 @@ export const metaReducers: MetaReducer<State>[] = !environment.production
 
 - Add a page that allows to edit one task
 - Add the `RouterState` to your Store
+- Copy the CustomSerializer from the [ngrx-docs][custom-router-state-serializer]
+  and provide it as service inside your `app.module.ts`.
+  You need to override the `RouterStateSerializer`
+  
+  _⚠️ The approach shown in the docs may not work right now since it references
+  to the next released that hasn't been published yet. **Have a look to the snippet in the 3rd step for a running example.**_
 - **1st** Enhance the State definition
 - **2nd** Create a selector providing route data (This replaces `Activated Route`)
 - **3rd** Add the `StoreRouterConnectingModule` to your `AppModule`
@@ -574,6 +576,8 @@ export const metaReducers: MetaReducer<State>[] = !environment.production
 [custom-router-state-serializer]: https://github.com/ngrx/platform/blob/master/docs/router-store/api.md#custom-router-state-serializer
 
 ## 1st
+
+This time we enhance the root state by adding the router to it.
 
 ```ts
 // app/reducers/index.ts
@@ -596,6 +600,10 @@ export const reducers: ActionReducerMap<State> = {
 
 ## 2nd
 
+Instead of using `ActiveRoute` in our Component we can make use of a selector.
+Therefore we create a feature selector for the router state and access the state
+with a second selector.
+
 ```ts
 // reducers/index.ts
 const visitRouter = createFeatureSelector<
@@ -609,6 +617,9 @@ export const activatedRoute = createSelector(
 ```
 
 ## 3rd
+
+To synchronize the navigation state with the store you need to import the
+`StoreRouterConnectingModule` to `app.module.ts`.
 
 ```ts
 // app.module.ts
@@ -643,6 +654,8 @@ export class AppModule {}
 
 ## 4th
 
+Now you are ready to combine both the taskboard entities and the route data.
+
 ```ts
 // taskboard/reducers/index.ts
 import * as fromRoot from '../../reducers';
@@ -659,6 +672,9 @@ export const currentTask = createSelector(
 ```
 
 ## 5th
+
+Finally you just need to use the selector for the current task inside your
+details component.
 
 ```ts
 // taskboard/containers/taskobard-details=taskboard-details.component.ts
